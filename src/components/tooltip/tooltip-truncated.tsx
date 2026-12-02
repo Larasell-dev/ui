@@ -19,14 +19,19 @@ export function TooltipTruncated({
 }: TooltipTruncatedProps) {
   // Typed as Base UI's default button; it renders the span below.
   const trigger = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  // Kept after closing, so the popup's exit animation still shows the text.
   const [text, setText] = useState<string | null>(null);
 
   return (
     <Tooltip.Root
-      open={text !== null}
-      onOpenChange={(open) =>
-        setText(open && trigger.current ? truncatedText(trigger.current) : null)
-      }
+      open={open}
+      onOpenChange={(nextOpen) => {
+        const nextText =
+          nextOpen && trigger.current ? truncatedText(trigger.current) : null;
+        if (nextText !== null) setText(nextText);
+        setOpen(nextText !== null);
+      }}
     >
       <Tooltip.Trigger
         ref={trigger}
