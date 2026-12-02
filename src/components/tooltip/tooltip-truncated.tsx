@@ -8,6 +8,15 @@ type TooltipTruncatedProps = Pick<TooltipPopupProps, 'side' | 'align'> & {
 };
 
 /**
+ * Open only with text to show. Closed keeps the last text, so the popup's
+ * exit animation still shows it.
+ */
+type TooltipState =
+  | { status: 'hidden' }
+  | { status: 'open'; text: string }
+  | { status: 'closed'; text: string };
+
+/**
  * Shows the whole text of its children on hover, but only while some of it is
  * cut off: by an element that overflows its box, e.g. one with Tailwind's
  * `truncate`, or by a `<TruncateMiddle>`. Text that fits shows no tooltip.
@@ -19,18 +28,21 @@ export function TooltipTruncated({
 }: TooltipTruncatedProps) {
   // Typed as Base UI's default button; it renders the span below.
   const trigger = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(false);
-  // Kept after closing, so the popup's exit animation still shows the text.
-  const [text, setText] = useState<string | null>(null);
+  const [state, setState] = useState<TooltipState>({ status: 'hidden' });
 
   return (
     <Tooltip.Root
-      open={open}
-      onOpenChange={(nextOpen) => {
-        const nextText =
-          nextOpen && trigger.current ? truncatedText(trigger.current) : null;
-        if (nextText !== null) setText(nextText);
-        setOpen(nextText !== null);
+      open={state.status === 'open'}
+      onOpenChange={(open) => {
+        const text =
+          open && trigger.current ? truncatedText(trigger.current) : null;
+        setState((current) =>
+          text !== null
+            ? { status: 'open', text }
+            : current.status === 'open'
+              ? { status: 'closed', text: current.text }
+              : current,
+        );
       }}
     >
       <Tooltip.Trigger
@@ -43,7 +55,7 @@ export function TooltipTruncated({
         {children}
       </Tooltip.Trigger>
       <TooltipPopup side={side} align={align}>
-        {text}
+        {state.status === 'hidden' ? null : state.text}
       </TooltipPopup>
     </Tooltip.Root>
   );
