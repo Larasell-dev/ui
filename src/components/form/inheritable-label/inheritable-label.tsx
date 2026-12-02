@@ -1,8 +1,7 @@
 import { Field } from '@base-ui/react/field';
 import { cn } from 'cn';
 import type { ReactNode } from 'react';
-import { LinkM, LinkUnlinkM } from '../../../icons.ts';
-import { Icon } from '../../icon/icon.tsx';
+import { InheritanceToggle } from '../inheritance-toggle/inheritance-toggle.tsx';
 
 type InheritableLabelProps = {
   children: ReactNode;
@@ -16,7 +15,7 @@ type InheritableLabelProps = {
 };
 
 /**
- * A field's label with a chain button: linked, the field shows and keeps its parent's value;
+ * A field's label with an `InheritanceToggle` before it: linked, the field shows and keeps its parent's value;
  * unlinked, it has its own, which may be empty.
  */
 export function InheritableLabel({
@@ -31,20 +30,12 @@ export function InheritableLabel({
     <span
       className={cn('inline-flex items-center gap-1.5', DANGEROUS_className)}
     >
-      <button
-        type="button"
-        aria-pressed={inherited}
-        aria-label={inherited ? unlinkLabel : linkLabel}
-        title={inherited ? unlinkLabel : linkLabel}
-        onClick={() => onInheritedChange(!inherited)}
-        className={cn(
-          'inline-flex size-6 cursor-pointer items-center justify-center',
-          'focus-visible:focus-ring hover:bg-state-selected-neutral-default',
-          inherited ? 'text-intent-accent' : 'text-base-tertiary',
-        )}
-      >
-        <Icon icon={inherited ? LinkM : LinkUnlinkM} />
-      </button>
+      <InheritanceToggle
+        inherited={inherited}
+        onInheritedChange={onInheritedChange}
+        linkLabel={linkLabel}
+        unlinkLabel={unlinkLabel}
+      />
       <Field.Label className="type-label-md text-base-primary select-none">
         {children}
       </Field.Label>
