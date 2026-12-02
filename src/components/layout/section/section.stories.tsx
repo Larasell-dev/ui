@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import preview from '../../../../.storybook/preview.tsx';
 import { Button } from '../../form/button/button.tsx';
+import { InheritanceToggle } from '../../form/inheritance-toggle/inheritance-toggle.tsx';
 import { Inset } from '../inset/inset.tsx';
 import { SectionStack } from './section-stack.tsx';
 import { Section } from './section.ts';
@@ -52,6 +53,40 @@ export const WithAction = meta.story({
     ),
   },
 });
+
+/** A variant's images, inherited from its product until it's unlinked. */
+function InheritedImages() {
+  const [inherited, setInherited] = useState(true);
+  return (
+    <Section.Root>
+      <Section.Header
+        title="Images"
+        description={
+          inherited
+            ? "The variant shows the product's images."
+            : 'The variant has its own images.'
+        }
+        leading={
+          <InheritanceToggle
+            inherited={inherited}
+            onInheritedChange={setInherited}
+            linkLabel="Use the product's images"
+            unlinkLabel="Use own images"
+            compact
+          />
+        }
+        action={inherited ? undefined : <Button>Add images</Button>}
+      />
+      <Section.Card>
+        <Inset>
+          <p className="type-body-md">Images</p>
+        </Inset>
+      </Section.Card>
+    </Section.Root>
+  );
+}
+
+export const WithLeading = meta.story({ render: () => <InheritedImages /> });
 
 export const Stacked = meta.story({
   render: () => (

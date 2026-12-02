@@ -38,3 +38,24 @@ test('shows the action next to the title', async () => {
     )
     .toBeInTheDocument();
 });
+
+test('shows the leading content before the title, apart from the action', async () => {
+  const screen = await render(
+    <Section.Root>
+      <Section.Header
+        title="Images"
+        leading={<button>Link</button>}
+        action={<button>Add</button>}
+      />
+    </Section.Root>,
+  );
+
+  const region = screen.getByRole('region', { name: 'Images' });
+  const buttons = region.getByRole('button').elements();
+  expect(buttons.map((button) => button.textContent)).toEqual(['Link', 'Add']);
+  const title = region.getByRole('heading', { name: 'Images' }).element();
+  expect(
+    buttons[0].compareDocumentPosition(title) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+});

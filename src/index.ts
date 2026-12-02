@@ -20,6 +20,7 @@ export { ColorPicker } from './components/color-picker/color-picker.ts';
 export type { ColorPickerLabels } from './components/color-picker/color-picker-context.ts';
 export { Label, type Required } from './components/form/label/label.tsx';
 export { InheritableLabel } from './components/form/inheritable-label/inheritable-label.tsx';
+export { InheritanceToggle } from './components/form/inheritance-toggle/inheritance-toggle.tsx';
 export { Menu } from './components/menu/menu.ts';
 export {
   Pagination,
