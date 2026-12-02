@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.5](https://github.com/Larasell-dev/ui/compare/v0.5.4...v0.5.5) (2026-12-02)
+
+
+### Features
+
+* add InheritanceToggle and a leading slot to Section.Header ([b7ec6bf](https://github.com/Larasell-dev/ui/commit/b7ec6bf86ce9b362e434e3b7823745157b706255))
+
+
+### Bug Fixes
+
+* keep Tooltip.Truncated's text while it animates out ([415aa89](https://github.com/Larasell-dev/ui/commit/415aa89bdf67d768d7d2f0296fd8b69bbff33836))
+
 ## [0.5.4](https://github.com/Larasell-dev/ui/compare/v0.5.3...v0.5.4) (2026-11-17)
 
 
